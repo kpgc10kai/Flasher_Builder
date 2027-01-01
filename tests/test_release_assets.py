@@ -216,20 +216,22 @@ class ReleaseAssetTests(unittest.TestCase):
         paths.append(abl)
         manifest = {'files': {p: 'hash' for p in paths + [
             'bloat/13/GLO_BLOAT/my_company.img', 'bloat/13/GLO_BLOAT/my_preload.img']}}
-        for region in ('GLO', 'EU', 'IN', 'NA'):
-            self.assertEqual(assets.selected_paths(manifest, '12', 'SuperHybrid Flasher', region),
-                             [abl, f'bloat/12/{region}_BLOAT/my_company.img',
-                              f'bloat/12/{region}_BLOAT/my_preload.img'])
-        # CN uses the OOS .305 preload for its debloat path.
-        self.assertEqual(assets.selected_paths(manifest, '12', 'SuperHybrid Flasher', 'CN'),
-                         [abl, 'bloat/12/CN_BLOAT/my_company.img',
-                          'bloat/12/CN_BLOAT/my_preload.img',
-                          'bloat/12/OOS_BLOAT/my_preload.img'])
+        for kind in ('SuperHybrid Flasher', 'RegionalHybrid Flasher'):
+            for region in ('GLO', 'EU', 'IN', 'NA'):
+                self.assertEqual(assets.selected_paths(manifest, '12', kind, region),
+                                 [abl, f'bloat/12/{region}_BLOAT/my_company.img',
+                                  f'bloat/12/{region}_BLOAT/my_preload.img'])
+            # CN uses the OOS .305 preload for its debloat path.
+            self.assertEqual(assets.selected_paths(manifest, '12', kind, 'CN'),
+                             [abl, 'bloat/12/CN_BLOAT/my_company.img',
+                              'bloat/12/CN_BLOAT/my_preload.img',
+                              'bloat/12/OOS_BLOAT/my_preload.img'])
         actual = assets.load_manifest(Path(__file__).resolve().parents[1] / 'bloat/assets-manifest.json')
         alias = 'bloat/12/OOS_BLOAT/my_preload.img'
         self.assertEqual(actual['files'][alias],
                          'e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01')
-        self.assertIn(alias, assets.selected_paths(actual, '12', 'SuperHybrid Flasher', 'CN'))
+        for kind in ('SuperHybrid Flasher', 'RegionalHybrid Flasher'):
+            self.assertIn(alias, assets.selected_paths(actual, '12', kind, 'CN'))
 
     def test_self_hosted_fork_manifest_overrides_only_new_op12_assets(self):
         manifest = assets.load_manifest(Path(__file__).resolve().parents[1] / 'bloat/assets-manifest.json')
@@ -249,16 +251,17 @@ class ReleaseAssetTests(unittest.TestCase):
             self.assertEqual(asset['encoding'], 'identity')
             self.assertEqual(asset['bytes'], asset['raw_bytes'])
             self.assertEqual(asset['sha256'], asset['raw_sha256'])
-        for region in ('GLO', 'EU', 'IN', 'NA', 'CN'):
-            paths = assets.selected_paths(manifest, '12', 'SuperHybrid Flasher', region)
-            self.assertTrue(any(p.endswith('/my_company.img') for p in paths))
-            self.assertTrue(any(p.endswith('/my_preload.img') for p in paths))
-            self.assertIn('bloat/12/ABL/abl_16.0.3.500.img', paths)
-            self.assertTrue(all('repository' in manifest['assets'][manifest['files'][p]] or
-                                'tag' in manifest['assets'][manifest['files'][p]] or
-                                manifest['files'][p] == '84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0' or
-                                manifest['files'][p] == 'e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01'
-                                for p in paths))
+        for kind in ('SuperHybrid Flasher', 'RegionalHybrid Flasher'):
+            for region in ('GLO', 'EU', 'IN', 'NA', 'CN'):
+                paths = assets.selected_paths(manifest, '12', kind, region)
+                self.assertTrue(any(p.endswith('/my_company.img') for p in paths))
+                self.assertTrue(any(p.endswith('/my_preload.img') for p in paths))
+                self.assertIn('bloat/12/ABL/abl_16.0.3.500.img', paths)
+                self.assertTrue(all('repository' in manifest['assets'][manifest['files'][p]] or
+                                    'tag' in manifest['assets'][manifest['files'][p]] or
+                                    manifest['files'][p] == '84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0' or
+                                    manifest['files'][p] == 'e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01'
+                                    for p in paths))
 
 
 if __name__ == '__main__':
