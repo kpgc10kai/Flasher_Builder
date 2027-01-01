@@ -1,5 +1,14 @@
 # Flasher Builder
 
+> [!NOTE]
+> **Fork self-hosted OP12 branch.** The default branch of `kpgc10kai/Flasher_Builder`
+> (`op12-selfhosted`) adds OnePlus 12 OOS / ColorOS CN / Android 17 non-CN COS
+> support and uses a fork-hosted staging release for the new OP12 assets while
+> existing assets still come from upstream. This is a source branch, not an
+> upstream release: the binary Releases linked below do not include these
+> changes yet. Run from this checkout or package it yourself. Details and
+> limitations are in [docs/android17-cos.md](docs/android17-cos.md#fork-only-self-hosted-op12-manifest).
+
 A local desktop GUI for this repository's firmware build workflow. Select the device, flasher type and region, choose a **full OTA ZIP** or paste its download URL, and click **Build package**. The GUI supports the same 91 combinations as `.github/workflows/build_tools.yml` and filters the choices as you select a device.
 
 Open **Documentation** in the sidebar to read this guide inside the app, with formatted headings, code blocks, section navigation and text search. Bundled documentation works offline; web links open in your browser.
