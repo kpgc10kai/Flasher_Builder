@@ -109,6 +109,35 @@ class ReleaseAssetTests(unittest.TestCase):
             self.assertEqual(len(paths), 2)
             for path in paths: self.assertEqual((root / path).read_bytes(), raw)
 
+    def test_asset_source_override_uses_its_repository_and_tag(self):
+        raw = b'Override asset fixture\0' * 4096
+        manifest, obj, transport = fixture(raw)
+        obj['repository'] = 'fork-owner/Flasher_Builder'
+        obj['tag'] = 'oneplus12-assets-v1'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); cache = root / 'cache'; cache.mkdir()
+            (root / 'manifest.json').write_text(json.dumps(manifest))
+            assets.load_manifest(root / 'manifest.json')
+            calls = []
+            def download(url, destination, **kwargs):
+                calls.append(url)
+                destination.write_bytes(transport)
+            with patch.object(assets, 'download_url', side_effect=download):
+                assets.materialize(root, cache, manifest, '13', 'SuperHybrid Flasher', 'CN')
+            self.assertEqual(calls, ['https://github.com/fork-owner/Flasher_Builder/releases/download/oneplus12-assets-v1/test.img'])
+            self.assertEqual((root / 'bloat/13/CN_BLOAT/my_preload.img').read_bytes(), raw)
+
+    def test_asset_source_override_rejects_invalid_repository_and_tag(self):
+        for change in ({'repository': '../owner/repo'}, {'repository': 'owner/repo/extra'},
+                       {'repository': 7}, {'repository': ''}, {'tag': 'bad tag'}, {'tag': ''},
+                       {'tag': 'bad\ntag'}, {'tag': 7}):
+            manifest, obj, _ = fixture(b'Override validation\0' * 64)
+            obj.update(change)
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / 'manifest.json'; path.write_text(json.dumps(manifest))
+                with self.assertRaises(assets.AssetError):
+                    assets.load_manifest(path)
+
     def test_transport_integrity_failure_does_not_replace_existing_image(self):
         raw = b'\0' * 4096
         manifest, obj, _ = fixture(raw)
@@ -201,6 +230,35 @@ class ReleaseAssetTests(unittest.TestCase):
         self.assertEqual(actual['files'][alias],
                          'e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01')
         self.assertIn(alias, assets.selected_paths(actual, '12', 'SuperHybrid Flasher', 'CN'))
+
+    def test_self_hosted_fork_manifest_overrides_only_new_op12_assets(self):
+        manifest = assets.load_manifest(Path(__file__).resolve().parents[1] / 'bloat/assets-manifest.json')
+        expected = {
+            '97f3861d847896d07593977f0540aff1a574ad8d951d774d4361b7bcbe62429a': 978178072,
+            'ecfd2f19815615a40d3a7b1c8ba2014ac654c7acb8a6a88a4f445055229b2875': 978273772,
+            '7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3': 974586344,
+            '609395fddbc7f7293b583511c2b805057049908973c9b96a4302b809484fcb35': 974586334,
+            '99f4b132099571fb005a8e0919ed4c47ff083d3427e489b5c93dcaa05316d41f': 974586329,
+        }
+        overrides = {h: a for h, a in manifest['assets'].items()
+                     if 'repository' in a or 'tag' in a}
+        self.assertEqual({h: a['asset_id'] for h, a in overrides.items()}, expected)
+        for asset in overrides.values():
+            self.assertEqual(asset['repository'], 'kpgc10kai/Flasher_Builder')
+            self.assertEqual(asset['tag'], 'oneplus12-noncn-bloat-request-v1')
+            self.assertEqual(asset['encoding'], 'identity')
+            self.assertEqual(asset['bytes'], asset['raw_bytes'])
+            self.assertEqual(asset['sha256'], asset['raw_sha256'])
+        for region in ('GLO', 'EU', 'IN', 'NA', 'CN'):
+            paths = assets.selected_paths(manifest, '12', 'SuperHybrid Flasher', region)
+            self.assertTrue(any(p.endswith('/my_company.img') for p in paths))
+            self.assertTrue(any(p.endswith('/my_preload.img') for p in paths))
+            self.assertIn('bloat/12/ABL/abl_16.0.3.500.img', paths)
+            self.assertTrue(all('repository' in manifest['assets'][manifest['files'][p]] or
+                                'tag' in manifest['assets'][manifest['files'][p]] or
+                                manifest['files'][p] == '84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0' or
+                                manifest['files'][p] == 'e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01'
+                                for p in paths))
 
 
 if __name__ == '__main__':

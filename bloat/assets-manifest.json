@@ -617,6 +617,61 @@
       "raw_bytes": 278328,
       "raw_sha256": "4ad7f1db0c92f0a358e28bf18170a20533011299827d8d9a25cffd2218f1415d",
       "encoding": "identity"
+    },
+    "97f3861d847896d07593977f0540aff1a574ad8d951d774d4361b7bcbe62429a": {
+      "asset_id": 978178072,
+      "asset_name": "bloat-12-ABL-abl_16.0.3.500-97f3861d8478.img",
+      "bytes": 278528,
+      "sha256": "97f3861d847896d07593977f0540aff1a574ad8d951d774d4361b7bcbe62429a",
+      "raw_bytes": 278528,
+      "raw_sha256": "97f3861d847896d07593977f0540aff1a574ad8d951d774d4361b7bcbe62429a",
+      "encoding": "identity",
+      "repository": "kpgc10kai/Flasher_Builder",
+      "tag": "oneplus12-noncn-bloat-request-v1"
+    },
+    "ecfd2f19815615a40d3a7b1c8ba2014ac654c7acb8a6a88a4f445055229b2875": {
+      "asset_id": 978273772,
+      "asset_name": "bloat-12-CN_BLOAT-my_preload-ecfd2f198156.img",
+      "bytes": 1341104128,
+      "sha256": "ecfd2f19815615a40d3a7b1c8ba2014ac654c7acb8a6a88a4f445055229b2875",
+      "raw_bytes": 1341104128,
+      "raw_sha256": "ecfd2f19815615a40d3a7b1c8ba2014ac654c7acb8a6a88a4f445055229b2875",
+      "encoding": "identity",
+      "repository": "kpgc10kai/Flasher_Builder",
+      "tag": "oneplus12-noncn-bloat-request-v1"
+    },
+    "7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3": {
+      "asset_id": 974586344,
+      "asset_name": "bloat-12-EU_BLOAT-my_preload-7977ac370f24.img",
+      "bytes": 2150400,
+      "sha256": "7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3",
+      "raw_bytes": 2150400,
+      "raw_sha256": "7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3",
+      "encoding": "identity",
+      "repository": "kpgc10kai/Flasher_Builder",
+      "tag": "oneplus12-noncn-bloat-request-v1"
+    },
+    "609395fddbc7f7293b583511c2b805057049908973c9b96a4302b809484fcb35": {
+      "asset_id": 974586334,
+      "asset_name": "bloat-12-IN_BLOAT-my_preload-609395fddbc7.img",
+      "bytes": 2232320,
+      "sha256": "609395fddbc7f7293b583511c2b805057049908973c9b96a4302b809484fcb35",
+      "raw_bytes": 2232320,
+      "raw_sha256": "609395fddbc7f7293b583511c2b805057049908973c9b96a4302b809484fcb35",
+      "encoding": "identity",
+      "repository": "kpgc10kai/Flasher_Builder",
+      "tag": "oneplus12-noncn-bloat-request-v1"
+    },
+    "99f4b132099571fb005a8e0919ed4c47ff083d3427e489b5c93dcaa05316d41f": {
+      "asset_id": 974586329,
+      "asset_name": "bloat-12-NA_BLOAT-my_preload-99f4b1320995.img",
+      "bytes": 2232320,
+      "sha256": "99f4b132099571fb005a8e0919ed4c47ff083d3427e489b5c93dcaa05316d41f",
+      "raw_bytes": 2232320,
+      "raw_sha256": "99f4b132099571fb005a8e0919ed4c47ff083d3427e489b5c93dcaa05316d41f",
+      "encoding": "identity",
+      "repository": "kpgc10kai/Flasher_Builder",
+      "tag": "oneplus12-noncn-bloat-request-v1"
     }
   },
   "files": {
@@ -803,6 +858,17 @@
     "bloat/X9U/TH_BLOAT/abl-16.0.6.img": "4ad7f1db0c92f0a358e28bf18170a20533011299827d8d9a25cffd2218f1415d",
     "bloat/X9U/TW_BLOAT/abl-16.0.6.img": "4ad7f1db0c92f0a358e28bf18170a20533011299827d8d9a25cffd2218f1415d",
     "bloat/X9U/VN_BLOAT/abl-16.0.6.img": "4ad7f1db0c92f0a358e28bf18170a20533011299827d8d9a25cffd2218f1415d",
-    "bloat/12/OOS_BLOAT/my_preload.img": "e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01"
+    "bloat/12/OOS_BLOAT/my_preload.img": "e413796aa4b25c4675bf462b5c94d5fccbd1c42ee396acdf0c9bdd711d031c01",
+    "bloat/12/ABL/abl_16.0.3.500.img": "97f3861d847896d07593977f0540aff1a574ad8d951d774d4361b7bcbe62429a",
+    "bloat/12/CN_BLOAT/my_company.img": "84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0",
+    "bloat/12/CN_BLOAT/my_preload.img": "ecfd2f19815615a40d3a7b1c8ba2014ac654c7acb8a6a88a4f445055229b2875",
+    "bloat/12/EU_BLOAT/my_company.img": "84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0",
+    "bloat/12/EU_BLOAT/my_preload.img": "7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3",
+    "bloat/12/GLO_BLOAT/my_company.img": "84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0",
+    "bloat/12/GLO_BLOAT/my_preload.img": "7977ac370f24209d0aaeeca2e907f44a1de1a0dac194601f1f95d728364939c3",
+    "bloat/12/IN_BLOAT/my_company.img": "84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0",
+    "bloat/12/IN_BLOAT/my_preload.img": "609395fddbc7f7293b583511c2b805057049908973c9b96a4302b809484fcb35",
+    "bloat/12/NA_BLOAT/my_company.img": "84f4ca8f46ddb044fbada968232ae3e4b723648432780630e18e0a875c4035e0",
+    "bloat/12/NA_BLOAT/my_preload.img": "99f4b132099571fb005a8e0919ed4c47ff083d3427e489b5c93dcaa05316d41f"
   }
 }

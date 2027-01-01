@@ -86,3 +86,33 @@ The OP12 `cos_global` template and metadata selection are independent of
 the separate, upstream X9U ColorOS implementation. X9U keeps its existing
 region-keyed behavior (`CN`, `EU`, `ID`, `IN`, `JP`, `MX`, `MY`, `SG`, `TH`,
 `TW`, `VN`, `APC`) and is excluded from the new `cos_global` selection.
+
+## Fork-only self-hosted OP12 manifest
+
+The `op12-selfhosted` branch in `kpgc10kai/Flasher_Builder` is a fork-only
+distribution for using OP12 without waiting for upstream asset hosting.
+It is separate from the upstream PR branch. Existing 66 bloat assets keep
+using the upstream `koaaN/Flasher_Builder` release. The five assets below
+add optional per-asset `repository` and `tag` fields and are downloaded
+from the public fork prerelease `oneplus12-noncn-bloat-request-v1` by
+`kpgc10kai/Flasher_Builder`. Omitting those fields keeps the original
+manifest-wide repository and tag behavior.
+
+| Fork staging asset | Used for |
+| --- | --- |
+| `bloat-12-ABL-abl_16.0.3.500-97f3861d8478.img` | OP12 bootloader-access choice (all regions) |
+| `bloat-12-CN_BLOAT-my_preload-ecfd2f198156.img` | OP12 CN `my_preload` |
+| `bloat-12-EU_BLOAT-my_preload-7977ac370f24.img` | OP12 EU and GLO `my_preload` (identical bytes) |
+| `bloat-12-IN_BLOAT-my_preload-609395fddbc7.img` | OP12 IN `my_preload` |
+| `bloat-12-NA_BLOAT-my_preload-99f4b1320995.img` | OP12 NA (US) `my_preload` |
+
+`my_company.img` for all five OP12 regions reuses the existing upstream
+asset `692841330`; `OOS_BLOAT/my_preload.img` (CN debloat alternative)
+reuses upstream asset `692840007`. The fork manifest lists each region's
+own path, including both EU and GLO paths. Downloads are still checked by
+size and SHA-256 before staging.
+
+This branch is usable while the fork prerelease and its assets remain
+available. It is not an upstream acceptance or support promise. If the
+assets are later uploaded to the upstream bloat release, use the upstream
+PR branch/manifest instead and drop these fork overrides.

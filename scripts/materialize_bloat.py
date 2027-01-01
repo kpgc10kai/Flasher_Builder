@@ -63,6 +63,16 @@ def load_manifest(path):
             raise AssetError('Invalid transport checksum in manifest')
         if asset.get('encoding') not in ('identity', 'gzip'):
             raise AssetError('Unsupported bloat asset encoding')
+        if 'repository' in asset and not (
+            isinstance(asset['repository'], str)
+            and re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', asset['repository'])
+        ):
+            raise AssetError('Invalid asset release repository override')
+        if 'tag' in asset and not (
+            isinstance(asset['tag'], str)
+            and re.fullmatch(r'[A-Za-z0-9_.-]+', asset['tag'])
+        ):
+            raise AssetError('Invalid asset release tag override')
         for field in ('bytes', 'raw_bytes'):
             if not isinstance(asset.get(field), int) or asset[field] <= 0:
                 raise AssetError('Invalid asset size or ID in manifest')
@@ -187,7 +197,11 @@ def materialize(root, cache, manifest, device, kind, region, destination=None, s
             raise AssetError('Required bloat image is not available locally: ' + relative + '. Complete step 2 before building.')
         key = asset['sha256']
         if local is None and key not in objects:
-            objects[key] = download_asset(manifest['repository'], asset, cache, manifest['tag'])
+            repository = asset.get('repository', manifest['repository'])
+            tag = asset.get('tag', manifest['tag'])
+            if repository != manifest['repository'] or tag != manifest['tag']:
+                print(f'  Using asset source: {repository} / {tag}', flush=True)
+            objects[key] = download_asset(repository, asset, cache, tag)
         target.parent.mkdir(parents=True, exist_ok=True)
         partial = target.with_name(target.name + '.part-' + uuid.uuid4().hex)
         h = hashlib.sha256()
